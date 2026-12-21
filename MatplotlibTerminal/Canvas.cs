@@ -8,10 +8,14 @@ namespace MatplotlibTerminal
     public  class Canvas
     {
        private readonly char[,] matrix;
+       protected internal readonly int _width;
+        protected internal readonly int _height;
 
         public Canvas(int height, int width)
         {
-           matrix = new char[width, height];
+           _width = width;
+           _height = height;
+           matrix = new char[height, width];
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
@@ -25,7 +29,7 @@ namespace MatplotlibTerminal
             }
         }
 
-        public void SetPixel(int x, int y, char point)
+        private void SetPixel(int x, int y, char point)
         {
             int cols = matrix.GetLength(1);
             int rows = matrix.GetLength(0);
