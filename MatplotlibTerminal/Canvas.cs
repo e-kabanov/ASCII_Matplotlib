@@ -34,7 +34,6 @@ namespace MatplotlibTerminal
             int cols = matrix.GetLength(1);
             int rows = matrix.GetLength(0);
 
-
             if (x < 0 || y < 0 || x >= cols || y >= rows)
             {
                 return;
@@ -64,8 +63,7 @@ namespace MatplotlibTerminal
             for (int i = min; i <= max; i++)
             {
                 SetPixel(i, y, point);
-            }
-                                                     
+            }                                   
         }                      
 
         public void DrawVerticalLine(int y1, int y2, int x, char point)
@@ -91,14 +89,11 @@ namespace MatplotlibTerminal
             double stepX = (double)diffX / steps;
             double stepY = (double)diffY / steps;
 
-
             double currentX = x1;
             double currentY = y1;
 
-            
             for (int i = 0; i <= steps;  i++)
             {
-
                 int roundedX = (int)Math.Round(currentX);
                 int roundedY = (int)Math.Round(currentY);
 
@@ -106,7 +101,6 @@ namespace MatplotlibTerminal
 
                 currentX += stepX;
                 currentY += stepY;
-
             }
         }
     }
